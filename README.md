@@ -61,16 +61,46 @@ Summarize findings of the experiment.
 	Alignment critical for performance
 
 ## Sample Output
-Graph: Received Power vs Distance (decay curve)
 <img width="630" height="467" alt="image" src="https://github.com/user-attachments/assets/0ec8bb24-ddfb-4d3a-b0f2-a5b661798ad4" />
 <img width="672" height="466" alt="image" src="https://github.com/user-attachments/assets/2a113e54-2433-4072-ba62-16539939e93a" />
 <img width="672" height="461" alt="image" src="https://github.com/user-attachments/assets/448e0d3f-a834-4e14-953f-4d429b7a9996" />
 
 ## Python Code
+```
+import numpy as np
+import matplotlib.pyplot as plt
+wl0, link = 550, 2
+vis = np.linspace(0.1, 20, 100)
+rain = np.linspace(0, 50, 100)
+wave = np.linspace(800, 1600, 100)
+def q_factor(v):
+    v = np.asarray(v, dtype=float)
+    return np.where(v > 50, 1.6, np.where(v > 6, 1.3, 0.585 * v ** (1/3) + 0.34))
+atm_loss = 4.343 * (3.91 / vis) * (1550 / wl0) ** (-q_factor(vis)) * link
+rain_loss = 1.076 * rain ** 0.67
+fog_loss = 4.343 * (3.91 / 2) * (wave / wl0) ** (-q_factor(2)) * link
+plots = [
+    (vis, atm_loss, "Visibility (km)", "Atmospheric Attenuation (dB)", "FSO Attenuation vs Visibility (Kruze Model)"),
+    (rain, rain_loss, "Rain Rate (mm/hr)", "Rain Attenuation (dB/km)", "Rain Attenuation in FSO Link"),
+    (wave, fog_loss, "Wavelength (nm)", "Attenuation (dB)", "Attenuation vs Wavelength (Fog Condition)"),
+]
+for x, y, xl, yl, t in plots:
+    plt.plot(x, y)
+    plt.xlabel(xl)
+    plt.ylabel(yl)
+    plt.title(t)
+    plt.grid()
+    plt.show()
+```
 
 
 ## Output
- 
+ <img width="571" height="455" alt="image" src="https://github.com/user-attachments/assets/1951376b-0a90-48d8-969a-5fb35ebcc639" />
+ <img width="562" height="455" alt="image" src="https://github.com/user-attachments/assets/bab7b7d3-480b-42c0-bd77-8ff0eaf0426b" />
+ <img width="563" height="455" alt="image" src="https://github.com/user-attachments/assets/ef03f0cd-3992-41d2-a927-1f1bb9d43c9f" />
+
+
+
   
 ## Result
-.
+The FSO link was simulated in Python, showing that attenuation rises sharply in dense fog and heavy rain (about 180 dB at 0.1 km visibility and 14.8 dB/km at 50 mm/hr) and falls with longer wavelength.
