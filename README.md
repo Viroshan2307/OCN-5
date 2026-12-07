@@ -95,6 +95,8 @@ for x, y, xl, yl, t in plots:
 
 
 ## Output
+<img width="899" height="930" alt="image" src="https://github.com/user-attachments/assets/ce8c6bf4-eafd-46de-b569-5b1bcb2b4735" />
+
  <img width="571" height="455" alt="image" src="https://github.com/user-attachments/assets/1951376b-0a90-48d8-969a-5fb35ebcc639" />
  <img width="562" height="455" alt="image" src="https://github.com/user-attachments/assets/bab7b7d3-480b-42c0-bd77-8ff0eaf0426b" />
  <img width="563" height="455" alt="image" src="https://github.com/user-attachments/assets/ef03f0cd-3992-41d2-a927-1f1bb9d43c9f" />
